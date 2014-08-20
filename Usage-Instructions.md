@@ -23,3 +23,19 @@ For gmail, these would be
 * MAIL_USERNAME = yourgmailid@gmail.com
 * MAIL_PASSWORD = yourgmailpassword
 * MAIL_AUTHENTICATION = plain
+
+## Social Authentication
+
+You can choose which providers you want to enable in `config/initializers/0_glitterconfig.rb`. For example if you only want Facebook and Github, you'd change
+```ruby
+Glitter::Application.config.auth_methods=[:facebook,:twitter,:open_id,:linkedIn,:github]
+```
+to 
+```ruby
+Glitter::Application.config.auth_methods=[:facebook,:github]
+```
+
+For every auth provider that you enable, you'll have to set the respective _key_ and _secret_ in the environment variables. For facebook, that would be `FACEBOOK_KEY` and `FACEBOOK_SECRET`
+
+
+
