@@ -4,6 +4,12 @@ If you're using OpenShift (which is the easiest way to get GlitterGallery runnin
 
 Tip: You can load all variables from a single text file using `rhc set-env /path/to/file -a myapp` (details are provided in the above link)
 
+## Secret Keys
+
+Use `rake secret` to generate keys and use them to setup following variables:
+* DEVISE_SECRET_KEY 
+* SECRET_KEY_BASE 
+
 ## Email
 
 To set up email, you'll have to setup environment variables for the following variables:
@@ -36,6 +42,5 @@ Glitter::Application.config.auth_methods=[:facebook,:github]
 ```
 
 For every auth provider that you enable, you'll have to set the respective _key_ and _secret_ in the environment variables. For facebook, that would be `FACEBOOK_KEY` and `FACEBOOK_SECRET`
-
 
 
