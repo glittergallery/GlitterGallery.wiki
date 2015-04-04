@@ -17,7 +17,7 @@ We use [Delayed Job](https://github.com/collectiveidea/delayed_job) to execute l
 
 ## Mailcatcher
 
-In development environment, [Mailcather](http://mailcatcher.me/) will handle the sending of emails for you. You can set it up with following:
+In development environment, [Mailcatcher](http://mailcatcher.me/) will handle the sending of emails for you. You can set it up with following:
 
 * Execute: `gem install mailcatcher`
 * Don't add it to gemfile. just run `mailcatcher` to start it.
