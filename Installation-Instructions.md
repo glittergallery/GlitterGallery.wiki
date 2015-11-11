@@ -1,4 +1,4 @@
-## This page is outdated. We will update it soon.
+## This page is under construction.
 
 # Requirements
 
@@ -117,7 +117,7 @@ You will need to add a `.gitlab_shell_secret` to the gitlab-shell repo.
     touch .gitlab_shell_secret
 
     # launch irb to create the secret tocken
-    $ irb
+    irb
     >> require 'securerandom'
     => true
     >> SecureRandom.hex(64)
@@ -131,11 +131,11 @@ You will need to add a `.gitlab_shell_secret` to the gitlab-shell repo.
 
 Nginx is the officially supported web server for GlitterGallery. Refer to Fedora doc on [Nginx](https://fedoraproject.org/wiki/Nginx) for further config details
    
-   # install it with
-   sudo dnf install nginx
+    # install it with
+    sudo dnf install nginx
 
 
-**Done!**
+### Done!
 
 Now you can clone our repo and install the gems
 
@@ -148,11 +148,11 @@ Now you can clone our repo and install the gems
 
 ## Configuration files you need to edit
 
-### 0_glitterconfig.rb
+**0_glitterconfig.rb**
 
-### database.yml
+**database.yml**
 
-### secret.yml
+**secret.yml**
 
     
   
