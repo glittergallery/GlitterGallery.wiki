@@ -1,5 +1,44 @@
 ## This page is outdated. We will update it soon.
 
+# Requirements
+
+Installation from source should work on all major Unix distributions. Following guide is created and tested for Fedora 21 and above. We don't support Windows.
+
+## Ruby version
+
+GlitterGallery requires Ruby (MRI) 2.0 or above. You will have to use the standard MRI implementation of Ruby.
+
+## Hardware requirements
+
+### Storage
+
+Storage size largely depends on size and repos you plan on hosting. A safe estimate would be twice the size of all your repos.
+
+### CPU
+
+We recommend that you use 2 CPU or above. Response time of unicorn will increase for more number of CPUs. We recommend using: CPU cores + 1 = unicorn workers. So for a machine with 2 cores, 3 unicorn workers is ideal.
+
+### Memory
+
+You need at least 2GB of addressable memory (RAM + swap) to install and use GlitterGallery!
+
+# Installation
+
+## 1. Ruby
+
+You can user version manager of your choice [RVM](http://rvm.io/), [rbenv](https://github.com/sstephenson/rbenv) or [chruby](https://github.com/postmodern/chruby). We use rvm, here is the command to install rvm and latest stable version of ruby:
+
+```
+# Install mpapis public key
+gpg --keyserver hkp://keys.gnupg.net --recv-keys 409B6B1796C275462A1703113804BB82D39DC0E3
+# Install rvm and ruby
+gpg --keyserver hkp://keys.gnupg.net --recv-keys 409B6B1796C275462A1703113804BB82D39DC0E3
+```
+
+
+
+
+
 All the customizable parts of GlitterGallery are defined in `config/initializers/0_glitterconfig.rb`. For security reasons sensitive information is stored in environment variables by default.
 
 If you're using OpenShift (which is the easiest way to get GlitterGallery running), [read this](https://www.openshift.com/blogs/taking-advantage-of-environment-variables-in-openshift-php-apps) for help on how to configure environment variables. 
