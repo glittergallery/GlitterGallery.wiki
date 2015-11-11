@@ -28,11 +28,11 @@ You need at least 2GB of addressable memory (RAM + swap) to install and use Glit
 
 Make sure your system is up-to-date:
 
-   sudo dnf update
+    sudo dnf update
 
 Following are the dependencies of some of the gems we are using. Install them with:
 
-   sudo dnf install ruby-devel postgresql-server postgresql-contrib postgresql-devel cmake qt-webkit-devel ImageMagick ImageMagick-devel
+    sudo dnf install ruby-devel postgresql-server postgresql-contrib postgresql-devel cmake qt-webkit-devel ImageMagick ImageMagick-devel
 
 The qmake executable is now called qmake-qt4. This will cause capybara-webkit installation to fail. So you need to add an environment variable your profile or the system profile.
 
@@ -44,10 +44,10 @@ The qmake executable is now called qmake-qt4. This will cause capybara-webkit in
 You can user version manager of your choice [RVM](http://rvm.io/), [rbenv](https://github.com/sstephenson/rbenv) or [chruby](https://github.com/postmodern/chruby). We use rvm, here is the command to install rvm and latest stable version of ruby:
 
 
-   # Install mpapis public key
-   gpg --keyserver hkp://keys.gnupg.net --recv-keys 409B6B1796C275462A1703113804BB82D39DC0E3
-   # Install rvm and ruby
-   \curl -sSL https://get.rvm.io | bash -s stable --ruby
+    # Install mpapis public key
+    gpg --keyserver hkp://keys.gnupg.net --recv-keys 409B6B1796C275462A1703113804BB82D39DC0E3
+    # Install rvm and ruby
+    \curl -sSL https://get.rvm.io | bash -s stable --ruby
 
 
 ## 3. System Users
@@ -149,47 +149,13 @@ Now you can clone our repo and install the gems
 ## Configuration files you need to edit
 
 **0_glitterconfig.rb**
+Copy the example file and edit it
+    cp 0_glitterconfig.rb.example 0_glitterconfig.rb; vim 0_glitterconfig.rb
 
-**database.yml**
-
-**secret.yml**
-
-    
-  
-    
-    
-      
-
-
-
-
-
-All the customizable parts of GlitterGallery are defined in `config/initializers/0_glitterconfig.rb`. For security reasons sensitive information is stored in environment variables by default.
-
-If you're using OpenShift (which is the easiest way to get GlitterGallery running), [read this](https://www.openshift.com/blogs/taking-advantage-of-environment-variables-in-openshift-php-apps) for help on how to configure environment variables. 
-
-Tip: You can load all variables from a single text file using `rhc set-env /path/to/file -a myapp` (details are provided in the above link)
-
-## Secret Keys
-
-Use `rake secret` to generate keys and use them to setup following variables in `config/secrets.yml`:
-* DEVISE_SECRET_KEY 
-* SECRET_KEY_BASE 
-
-## Delayed Jobs
-
-We use [Delayed Job](https://github.com/collectiveidea/delayed_job) to execute longer tasks in background. You can start working off jobs with:
-```Rake jobs:work```
-
-## Mailcatcher
-
-In development environment, [Mailcatcher](http://mailcatcher.me/) will handle the sending of emails for you. You can set it up with following:
-
-* Execute: `gem install mailcatcher`
-* Don't add it to gemfile. just run `mailcatcher` to start it.
-* Go to "127.0.0.1:1080" to see the mails.
-
-## Email
+Options which may need changes:
+`Glitter::Application.config.shell_path`: points to the gitlab-shell folder
+`Glitter::Application.config.devise_mail`: should be your email address
+`Glitter::Application.config.repo_path`:  should be same as one you used in gitlab-shell (`repos_path`)
 
 To set up email, you'll have to setup environment variables for the following variables:
 
@@ -208,6 +174,39 @@ For gmail, these would be
 * MAIL_USERNAME = yourgmailid@gmail.com
 * MAIL_PASSWORD = yourgmailpassword
 * MAIL_AUTHENTICATION = plain
+
+**database.yml**
+Copy the example file and edit it
+    cp database.yml.example database.yml; vim database.yml
+
+Options which may need changes:
+`username`: postgres user which has access to the database you would like to use
+`password`: password of your postgres user
+`database`: name of the database you would like to use
+
+**secret.yml**
+
+Generate the random hex code as explained previously or you can use `rake secrets`
+
+    # launch rails console
+    rails c
+    # generate key
+    rake secrets
+
+Use separate keys for `secret_key_base` and `devise_secret_key`.
+  
+## Delayed Jobs
+
+We use [Delayed Job](https://github.com/collectiveidea/delayed_job) to execute longer tasks in background. You can start working off jobs with:
+```Rake jobs:work```
+
+## Mailcatcher
+
+In development environment, [Mailcatcher](http://mailcatcher.me/) will handle the sending of emails for you. You can set it up with following:
+
+* Execute: `gem install mailcatcher`
+* Don't add it to gemfile. just run `mailcatcher` to start it.
+* Go to "127.0.0.1:1080" to see the mails.
 
 ## Social Authentication
 
