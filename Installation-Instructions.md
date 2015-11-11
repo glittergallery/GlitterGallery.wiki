@@ -1,5 +1,3 @@
-## This page is under construction.
-
 # Requirements
 
 Installation from source should work on all major Unix distributions. Following guide is created and tested for Fedora 21 and above. We don't support Windows.
@@ -12,7 +10,7 @@ GlitterGallery requires Ruby (MRI) 2.0 or above. You will have to use the standa
 
 ### Storage
 
-Storage size largely depends on size and repos you plan on hosting. A safe estimate would be twice the size of all your repos.
+Storage size largely depends on size of projects you plan on hosting. A safe estimate would be twice the size of all your projects.
 
 ### CPU
 
@@ -30,7 +28,7 @@ Make sure your system is up-to-date:
 
     sudo dnf update
 
-Following are the dependencies of some of the gems we are using. Install them with:
+Following are the dependencies of some of the gems we are using.
 
     sudo dnf install ruby-devel postgresql-server postgresql-contrib postgresql-devel cmake qt-webkit-devel ImageMagick ImageMagick-devel
 
@@ -52,7 +50,7 @@ You can user version manager of your choice [RVM](http://rvm.io/), [rbenv](https
 
 ## 3. System Users
 
-Create `git` user which can be logged in without password
+Create `git` user which can be logged in without password.
      
      # Add user
      sudo adduser git
@@ -61,8 +59,8 @@ Create `git` user which can be logged in without password
 
 ## 4. Postgres
 
-Checkout Fedora Documentation of [PostgreSQL](https://fedoraproject.org/wiki/PostgreSQL). It covers all the configuration options and how you can work with SELinux.
-Following steps will get you started with minimum number of steps, however this may not be what you need.
+Checkout Fedora Documentation of [PostgreSQL](https://fedoraproject.org/wiki/PostgreSQL). It covers all the configuration options and explains how you can work with SELinux.
+Following steps will get you started with minimum number of steps, however this may not be what you need. For example: You may want to keep SElinux enabled and have a user different from `postgres`.
 
     # Disable SELinux
     sudo vim /etc/selinux/config
@@ -85,7 +83,7 @@ Following steps will get you started with minimum number of steps, however this 
 
 ## 5. OpenSSH Server
 
-You will need it to authenticate user keys when the push, pull, clone etc over ssh.
+You will need it to authenticate user keys when they push, pull, clone etc over ssh.
 
     # install the OpenSSH
     sudo dnf install openssh-server openssh-clients
@@ -103,13 +101,13 @@ Gitlab-shell manages the SSH access for GG. Please don't use the original [repo]
     # Copy and edit the configuration file
     cp config.yml.example config.yml; vim config.yml
 
-You will need to edit
+You will need to edit:
 `user`: system user you created
 `gitlab_url`: domain name
 `repos_path`: directory you would like to use for storing your projects
 `auth_file`: file which will store your user ssh keys
 
-You will need to add a `.gitlab_shell_secret` to the gitlab-shell repo.
+You will need to add a `.gitlab_shell_secret` file to the gitlab-shell repo.
 
     # Move in the repo you just cloned
     cd gitlab-shell
@@ -129,7 +127,7 @@ You will need to add a `.gitlab_shell_secret` to the gitlab-shell repo.
 
 ## 7.Nginx
 
-Nginx is the officially supported web server for GlitterGallery. Refer to Fedora doc on [Nginx](https://fedoraproject.org/wiki/Nginx) for further config details
+We recommend using Nginx for server. Refer to Fedora doc on [Nginx](https://fedoraproject.org/wiki/Nginx) for further config details
    
     # install it with
     sudo dnf install nginx
@@ -139,16 +137,17 @@ Nginx is the officially supported web server for GlitterGallery. Refer to Fedora
 
 Now you can clone our repo and install the gems
 
-   # clone the repo
-   git clone https://github.com/glittergallery/GlitterGallery/
-   # install bundler
-   gem install bundler
-   # move in the project and install the gems -j<number of CPUs +1>
-   cd GlitterGallery; bundle install -j4
+    # clone the repo
+    git clone https://github.com/glittergallery/GlitterGallery/
+    # install bundler
+    gem install bundler
+    # move in the project and install the gems -j<number of CPUs +1>
+    cd GlitterGallery; bundle install -j4
 
 ## Configuration files you need to edit
 
 **0_glitterconfig.rb**
+
 Copy the example file and edit it
     cp 0_glitterconfig.rb.example 0_glitterconfig.rb; vim 0_glitterconfig.rb
 
@@ -176,6 +175,7 @@ For gmail, these would be
 * MAIL_AUTHENTICATION = plain
 
 **database.yml**
+
 Copy the example file and edit it
     cp database.yml.example database.yml; vim database.yml
 
