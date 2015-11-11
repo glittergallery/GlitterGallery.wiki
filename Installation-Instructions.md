@@ -52,6 +52,92 @@ You can user version manager of your choice [RVM](http://rvm.io/), [rbenv](https
 
 ## 3. System Users
 
+Create `git` user which can be logged in without password
+     
+     # Add user
+     sudo adduser git
+     # Remove password
+     sudo passwd -d git
+
+## 4. Postgres
+
+Checkout Fedora Documentation of [PostgreSQL](https://fedoraproject.org/wiki/PostgreSQL). It covers all the configuration options and how you can work with SELinux.
+Following steps will get you started with minimum number of steps, however this may not be what you need.
+
+    # Disable SELinux
+    sudo vim /etc/selinux/config
+    # Change SELINUX option to permissive and restart system. Check your status with
+    /usr/sbin/getenforce
+    
+    # Start postgres server
+    sudo systemctl start postgresql
+    # Creates the configuration files postgresql.conf and pg_hba.conf
+    sudo postgresql-setup initdb
+    # Configure access to your database server
+    sudo vim /var/lib/pgsql/data/pg_hba.conf
+    # Change method of line with Address as `127.0.0.1/32` to md5
+    host    all             all             127.0.0.1/32            md5
+    # Login to postgres shell
+    sudo -u postgres psql
+    # Set password for postgres user
+    postgres=# \password postgres
+
+
+## 6. OpenSSH Server
+
+You will need it to authenticate user keys when the push, pull, clone etc over ssh.
+
+    # install the OpenSSH
+    sudo dnf install openssh-server openssh-clients
+    # start the sshd daemon
+    systemctl start sshd.service
+
+Refer to [Starting an OpenSSH Server](https://docs.fedoraproject.org/en-US/Fedora/21/html/System_Administrators_Guide/s2-ssh-configuration-sshd.html) for further details.
+
+## 5. Gitlab-shell
+
+Gitlab-shell manages the SSH access for GG. Please don't use the original [repo](https://github.com/gitlabhq/gitlab-shell), use our fork instead.
+
+    # Clone the repo
+    git clone https://github.com/sonalkr132/gitlab-shell
+    # Copy and edit the configuration file
+    cp config.yml.example config.yml; vim config.yml
+
+You will need to edit
+`user`: system user you created
+`gitlab_url`: domain name
+`repos_path`: directory you would like to use for storing your projects
+`auth_file`: file which will store your user ssh keys
+
+You will need to add a `.gitlab_shell_secret` to the gitlab-shell repo.
+
+   # Move in the repo you just cloned
+   cd gitlab-shell
+   # Make the file
+   touch .gitlab_shell_secret
+
+   # launch irb to create the secret tocken
+   $ irb
+   >> require 'securerandom'
+   => true
+   >> SecureRandom.hex(64)
+   => "3fe397575565365108556c3e5549f139e8078a8ec8fd2675a83de96289b30550a266ac04488d7086322efbe573738e7b3ae005b2e3d9afd718aa337fa5e329cf"
+   >> exit
+   # paste the code in the file
+   echo "3fe397575565365108556c3e5549f139e8078a8ec8fd2675a83de96289b30550a266ac04488d7086322efbe573738e7b3ae005b2e3d9afd718aa337fa5e329cf" >> .gitlab_shell_secret
+
+
+
+
+
+
+    
+  
+    
+    
+      
+
+
 
 
 
