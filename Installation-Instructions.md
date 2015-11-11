@@ -83,7 +83,7 @@ Following steps will get you started with minimum number of steps, however this 
     postgres=# \password postgres
 
 
-## 6. OpenSSH Server
+## 5. OpenSSH Server
 
 You will need it to authenticate user keys when the push, pull, clone etc over ssh.
 
@@ -94,7 +94,7 @@ You will need it to authenticate user keys when the push, pull, clone etc over s
 
 Refer to [Starting an OpenSSH Server](https://docs.fedoraproject.org/en-US/Fedora/21/html/System_Administrators_Guide/s2-ssh-configuration-sshd.html) for further details.
 
-## 5. Gitlab-shell
+## 6. Gitlab-shell
 
 Gitlab-shell manages the SSH access for GG. Please don't use the original [repo](https://github.com/gitlabhq/gitlab-shell), use our fork instead.
 
@@ -111,25 +111,48 @@ You will need to edit
 
 You will need to add a `.gitlab_shell_secret` to the gitlab-shell repo.
 
-   # Move in the repo you just cloned
-   cd gitlab-shell
-   # Make the file
-   touch .gitlab_shell_secret
+    # Move in the repo you just cloned
+    cd gitlab-shell
+    # Make the file
+    touch .gitlab_shell_secret
 
-   # launch irb to create the secret tocken
-   $ irb
-   >> require 'securerandom'
-   => true
-   >> SecureRandom.hex(64)
-   => "3fe397575565365108556c3e5549f139e8078a8ec8fd2675a83de96289b30550a266ac04488d7086322efbe573738e7b3ae005b2e3d9afd718aa337fa5e329cf"
-   >> exit
-   # paste the code in the file
-   echo "3fe397575565365108556c3e5549f139e8078a8ec8fd2675a83de96289b30550a266ac04488d7086322efbe573738e7b3ae005b2e3d9afd718aa337fa5e329cf" >> .gitlab_shell_secret
-
-
+    # launch irb to create the secret tocken
+    $ irb
+    >> require 'securerandom'
+    => true
+    >> SecureRandom.hex(64)
+    => "3fe397575565365108556c3e5549f139e8078a8ec8fd2675a83de96289b30550a266ac04488d7086322efbe573738e7b3ae005b2e3d9afd718aa337fa5e329cf"
+    >> exit
+    # paste the code in the file
+    echo "3fe397575565365108556c3e5549f139e8078a8ec8fd2675a83de96289b30550a266ac04488d7086322efbe573738e7b3ae005b2e3d9afd718aa337fa5e329cf" >> .gitlab_shell_secret
 
 
+## 7.Nginx
 
+Nginx is the officially supported web server for GlitterGallery. Refer to Fedora doc on [Nginx](https://fedoraproject.org/wiki/Nginx) for further config details
+   
+   # install it with
+   sudo dnf install nginx
+
+
+**Done!**
+
+Now you can clone our repo and install the gems
+
+   # clone the repo
+   git clone https://github.com/glittergallery/GlitterGallery/
+   # install bundler
+   gem install bundler
+   # move in the project and install the gems -j<number of CPUs +1>
+   cd GlitterGallery; bundle install -j4
+
+## Configuration files you need to edit
+
+### 0_glitterconfig.rb
+
+### database.yml
+
+### secret.yml
 
     
   
