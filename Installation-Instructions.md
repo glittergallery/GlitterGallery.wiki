@@ -24,17 +24,33 @@ You need at least 2GB of addressable memory (RAM + swap) to install and use Glit
 
 # Installation
 
-## 1. Ruby
+## 1. Packages / Dependencies
+
+Make sure your system is up-to-date:
+
+   sudo dnf update
+
+Following are the dependencies of some of the gems we are using. Install them with:
+
+   sudo dnf install ruby-devel postgresql-server postgresql-contrib postgresql-devel cmake qt-webkit-devel ImageMagick ImageMagick-devel
+
+The qmake executable is now called qmake-qt4. This will cause capybara-webkit installation to fail. So you need to add an environment variable your profile or the system profile.
+
+    export QMAKE=/usr/bin/qmake-qt4
+
+
+## 2. Ruby
 
 You can user version manager of your choice [RVM](http://rvm.io/), [rbenv](https://github.com/sstephenson/rbenv) or [chruby](https://github.com/postmodern/chruby). We use rvm, here is the command to install rvm and latest stable version of ruby:
 
-```
-# Install mpapis public key
-gpg --keyserver hkp://keys.gnupg.net --recv-keys 409B6B1796C275462A1703113804BB82D39DC0E3
-# Install rvm and ruby
-gpg --keyserver hkp://keys.gnupg.net --recv-keys 409B6B1796C275462A1703113804BB82D39DC0E3
-```
 
+   # Install mpapis public key
+   gpg --keyserver hkp://keys.gnupg.net --recv-keys 409B6B1796C275462A1703113804BB82D39DC0E3
+   # Install rvm and ruby
+   \curl -sSL https://get.rvm.io | bash -s stable --ruby
+
+
+## 3. System Users
 
 
 
@@ -96,4 +112,3 @@ Glitter::Application.config.auth_methods=[:facebook,:github]
 ```
 
 For every auth provider that you enable, you'll have to set the respective _key_ and _secret_ in the environment variables. For facebook, that would be `FACEBOOK_KEY` and `FACEBOOK_SECRET`
-
