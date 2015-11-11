@@ -146,7 +146,7 @@ Now you can clone our repo and install the gems
 
 ## Configuration files you need to edit
 
-**0_glitterconfig.rb**
+#### 0_glitterconfig.rb
 
 Copy the example file and edit it
     cp 0_glitterconfig.rb.example 0_glitterconfig.rb; vim 0_glitterconfig.rb
@@ -174,7 +174,7 @@ For gmail, these would be
 * MAIL_PASSWORD = yourgmailpassword
 * MAIL_AUTHENTICATION = plain
 
-**database.yml**
+#### database.yml
 
 Copy the example file and edit it
     cp database.yml.example database.yml; vim database.yml
@@ -184,7 +184,7 @@ Options which may need changes:
 `password`: password of your postgres user
 `database`: name of the database you would like to use
 
-**secret.yml**
+#### secret.yml
 
 Generate the random hex code as explained previously or you can use `rake secrets`
 
