@@ -127,7 +127,8 @@ You will need to add a `.gitlab_shell_secret` file to the gitlab-shell repo.
 
 ## 7.Nginx
 
-We recommend using Nginx for server. Refer to Fedora doc on [Nginx](https://fedoraproject.org/wiki/Nginx) for further config details
+(optional for development instance)
+We recommend using Nginx for server. Refer to Fedora doc on [Nginx](https://fedoraproject.org/wiki/Nginx) for further config details.
    
     # install it with
     sudo dnf install nginx
@@ -156,7 +157,7 @@ Options which may need changes:
 `Glitter::Application.config.devise_mail`: should be your email address
 `Glitter::Application.config.repo_path`:  should be same as one you used in gitlab-shell (`repos_path`)
 
-To set up email, you'll have to setup environment variables for the following variables:
+To set up email, you'll have to setup environment variables for the following variables(optional for development instance. Use [Mail Catcher](https://github.com/glittergallery/GlitterGallery/wiki/Installation-Instructions#mailcatcher) instead):
 
 * MAIL_ADDRESS
 * MAIL_PORT
@@ -194,6 +195,18 @@ Generate the random hex code as explained previously or you can use `rake secret
     rake secrets
 
 Use separate keys for `secret_key_base` and `devise_secret_key`.
+
+You are all set to start the unicorn server.
+    # create and migrate database 
+    rake db:create db:migrate
+    # generate assets
+    RAILS_ENV=production rake assets:precompile
+    # start server
+    bundle exec unicorn -E production -c config/unicorn.rb -D
+
+This will start the unicorn server in daemon mode. To stop the Unicorn master process use `kill -QUIT `cat tmp/unicorn.pid``.
+If you just want to launch a development instance and do not plan on using push over ssh/http then rails default server should work fine. You can start it with `rails s`.
+ 
   
 ## Delayed Jobs
 
