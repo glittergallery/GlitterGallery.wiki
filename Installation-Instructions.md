@@ -102,9 +102,13 @@ Gitlab-shell manages the SSH access for GG. Please don't use the original [repo]
     cp config.yml.example config.yml; vim config.yml
 
 You will need to edit:
+
 `user`: system user you created
+
 `gitlab_url`: domain name
+
 `repos_path`: directory you would like to use for storing your projects
+
 `auth_file`: file which will store your user ssh keys
 
 You will need to add a `.gitlab_shell_secret` file to the gitlab-shell repo.
@@ -208,7 +212,7 @@ You are all set to start the unicorn server.
 
 This will start the unicorn server in daemon mode. To stop the Unicorn master process use 
   
-    kill -QUIT `cat tmp/unicorn.pid`.
+    kill -QUIT `cat tmp/unicorn.pid`
 
 If you just want to launch a development instance and do not plan on using push over ssh/http then rails default server should work fine. You can start it with `rails s`.
  
