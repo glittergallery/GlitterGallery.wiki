@@ -155,6 +155,7 @@ Now you can clone our repo and install the gems
 #### 0_glitterconfig.rb
 
 Copy the example file and edit it
+
     cp 0_glitterconfig.rb.example 0_glitterconfig.rb; vim 0_glitterconfig.rb
 
 Options which may need changes:
