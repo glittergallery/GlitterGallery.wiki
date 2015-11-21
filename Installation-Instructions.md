@@ -184,9 +184,11 @@ For gmail, these would be
 #### database.yml
 
 Copy the example file and edit it
+
     cp database.yml.example database.yml; vim database.yml
 
 Options which may need changes:
+
 `username`: postgres user which has access to the database you would like to use
 `password`: password of your postgres user
 `database`: name of the database you would like to use
