@@ -189,9 +189,9 @@ Copy the example file and edit it
 
 Options which may need changes:
 
-`username`: postgres user which has access to the database you would like to use
-`password`: password of your postgres user
-`database`: name of the database you would like to use
+* `username`: postgres user which has access to the database you would like to use
+* `password`: password of your postgres user
+* `database`: name of the database you would like to use
 
 #### secret.yml
 
