@@ -99,6 +99,7 @@ Gitlab-shell manages the SSH access for GG. Please don't use the original [repo]
     # Clone the repo
     git clone https://github.com/sonalkr132/gitlab-shell
     # Copy and edit the configuration file
+    cd gitlab-shell
     cp config.yml.example config.yml; vim config.yml
 
 You will need to edit:
@@ -113,8 +114,6 @@ You will need to edit:
 
 You will need to add a `.gitlab_shell_secret` file to the gitlab-shell repo.
 
-    # Move in the repo you just cloned
-    cd gitlab-shell
     # Make the file
     touch .gitlab_shell_secret
 
@@ -159,6 +158,7 @@ Copy the example file and edit it
     cp 0_glitterconfig.rb.example 0_glitterconfig.rb; vim 0_glitterconfig.rb
 
 Options which may need changes:
+
 `Glitter::Application.config.shell_path`: points to the gitlab-shell folder
 `Glitter::Application.config.devise_mail`: should be your email address
 `Glitter::Application.config.repo_path`:  should be same as one you used in gitlab-shell (`repos_path`)
