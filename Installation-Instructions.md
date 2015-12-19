@@ -198,12 +198,10 @@ Options which may need changes:
 
 #### secret.yml
 
-Generate the random hex code as explained previously or you can use `rake secrets`
+Generate the random hex code as explained previously or you can use `rake secret`
 
-    # launch rails console
-    rails c
     # generate key
-    rake secrets
+    rake secret
 
 Use separate keys for `secret_key_base` and `devise_secret_key`.
 
