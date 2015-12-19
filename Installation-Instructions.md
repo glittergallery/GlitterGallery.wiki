@@ -30,7 +30,7 @@ Make sure your system is up-to-date:
 
 Following are the dependencies of some of the gems we are using.
 
-    sudo dnf install ruby-devel postgresql-server postgresql-contrib postgresql-devel cmake qt-webkit-devel ImageMagick ImageMagick-devel
+    sudo dnf install ruby-devel postgresql-server postgresql-contrib postgresql-devel cmake qt-webkit-devel ImageMagick ImageMagick-devel gnupg
 
 The qmake executable is now called qmake-qt4. This will cause capybara-webkit installation to fail. So you need to add an environment variable your profile or the system profile.
 
@@ -46,6 +46,8 @@ You can user version manager of your choice [RVM](http://rvm.io/), [rbenv](https
     gpg --keyserver hkp://keys.gnupg.net --recv-keys 409B6B1796C275462A1703113804BB82D39DC0E3
     # Install rvm and ruby
     \curl -sSL https://get.rvm.io | bash -s stable --ruby
+    # Reload shell
+    source /usr/local/rvm/scripts/rvm
 
 
 ## 3. System Users
