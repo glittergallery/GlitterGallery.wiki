@@ -28,9 +28,9 @@ Make sure your system is up-to-date:
 
     sudo dnf update
 
-Following are the dependencies of some of the gems we are using.
+Following are the dependencies of some of the gems we are using and a few tool you may need along the way.
 
-    sudo dnf install ruby-devel postgresql-server postgresql-contrib postgresql-devel cmake qt-webkit-devel ImageMagick ImageMagick-devel gnupg
+    sudo dnf install ruby-devel postgresql-server postgresql-contrib postgresql-devel cmake qt-webkit-devel ImageMagick ImageMagick-devel gnupg vim
 
 The qmake executable is now called qmake-qt4. This will cause capybara-webkit installation to fail. So you need to add an environment variable your profile or the system profile.
 
@@ -69,10 +69,11 @@ Following steps will get you started with minimum number of steps, however this 
     # Change SELINUX option to permissive and restart system. Check your status with
     /usr/sbin/getenforce
     
-    # Start postgres server
-    sudo systemctl start postgresql
+   
     # Creates the configuration files postgresql.conf and pg_hba.conf
     sudo postgresql-setup initdb
+    # Start postgres server
+    sudo systemctl start postgresql
     # Configure access to your database server
     sudo vim /var/lib/pgsql/data/pg_hba.conf
     # Change method of line with Address as `127.0.0.1/32` to md5
@@ -157,7 +158,7 @@ Now you can clone our repo and install the gems
 
 Copy the example file and edit it
 
-    cp 0_glitterconfig.rb.example 0_glitterconfig.rb; vim 0_glitterconfig.rb
+    cp config/initializers/0_glitterconfig.rb.example config/initializers/0_glitterconfig.rb; vim config/initializers/0_glitterconfig.rb
 
 Options which may need changes:
 
@@ -187,7 +188,7 @@ For gmail, these would be
 
 Copy the example file and edit it
 
-    cp database.yml.example database.yml; vim database.yml
+    cp config/database.yml.example config/database.yml; vim config/database.yml
 
 Options which may need changes:
 
