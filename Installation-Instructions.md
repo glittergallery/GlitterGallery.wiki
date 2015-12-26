@@ -104,7 +104,7 @@ Gitlab-shell manages the SSH access for GG. Please don't use the original [repo]
     # Copy and edit the configuration file
     cd gitlab-shell
     cp config.yml.example config.yml; vim config.yml
-
+    
 You will need to edit:
 
 `user`: system user you created
@@ -129,6 +129,9 @@ You will need to add a `.gitlab_shell_secret` file to the gitlab-shell repo.
     >> exit
     # paste the code in the file
     echo "3fe397575565365108556c3e5549f139e8078a8ec8fd2675a83de96289b30550a266ac04488d7086322efbe573738e7b3ae005b2e3d9afd718aa337fa5e329cf" >> .gitlab_shell_secret
+    # some setup files
+    cd; mkdir .ssh; chmod 700 .ssh
+    touch .ssh/authorized_keys; chmod 600 .ssh/authorized_keys
 
 
 ## 7.Nginx
